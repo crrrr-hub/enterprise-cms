@@ -153,7 +153,7 @@ CREATE TABLE `focus`  (
 -- ----------------------------
 -- Records of focus
 -- ----------------------------
-INSERT INTO `focus` VALUES (1, '鸿芯科技 · 驱动数智未来', '为企业提供云计算、大数据与人工智能一体化解决方案', '了解服务', '/product', '/static/images/banner-1.svg', 1, 1);
+INSERT INTO `focus` VALUES (1, '示例科技 · 驱动数智未来', '为企业提供云计算、大数据与人工智能一体化解决方案', '了解服务', '/product', '/static/images/banner-1.svg', 1, 1);
 INSERT INTO `focus` VALUES (2, '让数据创造价值22', '一站式大数据分析平台，助力企业科学决策', '查看更多', '/articles', '/static/images/banner-2.svg', 1, 1);
 INSERT INTO `focus` VALUES (3, '安全可靠的云服务', '7×24 小时运维保障，守护您的每一份数据', '联系我们', '/contact', '/static/images/banner-3.svg', 1, 1);
 
