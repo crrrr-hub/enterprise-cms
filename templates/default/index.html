@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>鸿芯科技 - 云计算与人工智能解决方案提供商</title>
+    <meta name="description" content="鸿芯科技专注于云计算、大数据与人工智能，为企业提供一站式数字化解决方案。">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+    <!-- ============ 顶部导航栏 ============ -->
+    {% include "default/public/page_header.html"%}
+
+    <!-- ============ 1. 轮播图 ============ -->
+    <section class="carousel" id="carousel">
+        <div class="carousel-track" id="carouselTrack">
+            {%for item in focus_list%}
+                <div class="carousel-slide banner-1">
+                    <img class="slide-bg" src="{{item.image}}" alt="云计算">
+                    <div class="carousel-content">
+                        <h2>{{item.title}}</h2>
+                        <p>{{item.subtitle}}</p>
+                        <a class="btn btn-light" href="{{item.button_link}}">{{item.button_text}}</a>
+                    </div>
+                </div>
+            {%endfor%}
+            
+        </div>
+
+        <!-- 左右切换按钮 -->
+        <button class="carousel-btn prev" id="carouselPrev" aria-label="上一张">‹</button>
+        <button class="carousel-btn next" id="carouselNext" aria-label="下一张">›</button>
+
+        <!-- 指示圆点 -->
+        <div class="carousel-dots" id="carouselDots">
+            <span class="dot active" data-index="0"></span>
+            <span class="dot" data-index="1"></span>
+            <span class="dot" data-index="2"></span>
+        </div>
+    </section>
+
+    <!-- ============ 2. 核心优势 ============ -->
+    <section class="section">
+        <div class="container">
+            <div class="section-head">
+                <h2>为什么选择鸿芯科技</h2>
+                <p>以技术驱动，为企业创造持续价值</p>
+            </div>
+            <div class="grid grid-4">
+                <div class="card advantage-card">
+                    <div class="advantage-icon">🚀</div>
+                    <h3>高性能</h3>
+                    <p>毫秒级响应，支撑海量并发请求</p>
+                </div>
+                <div class="card advantage-card">
+                    <div class="advantage-icon">🛡️</div>
+                    <h3>安全可靠</h3>
+                    <p>多重加密与容灾备份，数据无忧</p>
+                </div>
+                <div class="card advantage-card">
+                    <div class="advantage-icon">⚙️</div>
+                    <h3>灵活扩展</h3>
+                    <p>弹性伸缩架构，随业务自由增长</p>
+                </div>
+                <div class="card advantage-card">
+                    <div class="advantage-icon">🎯</div>
+                    <h3>定制服务</h3>
+                    <p>一对一专家团队，量身打造方案</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ 3. 核心服务 ============ -->
+    <section class="section section-alt">
+        <div class="container">
+            <div class="section-head">
+                <h2>核心服务</h2>
+                <p>覆盖企业数字化转型的方方面面</p>
+            </div>
+            <div class="grid grid-3">
+                <div class="card service-card">
+                    <div class="service-icon">☁️</div>
+                    <h3>云计算服务</h3>
+                    <p>弹性计算、云存储、云网络等基础设施即服务，帮助企业快速上云。</p>
+                    <div class="tag-list">
+                        <span class="tag">IaaS</span>
+                        <span class="tag">弹性伸缩</span>
+                        <span class="tag">高可用</span>
+                    </div>
+                </div>
+                <div class="card service-card">
+                    <div class="service-icon">📊</div>
+                    <h3>大数据分析</h3>
+                    <p>数据采集、清洗、建模到可视化的一站式大数据平台。</p>
+                    <div class="tag-list">
+                        <span class="tag">数据仓库</span>
+                        <span class="tag">BI 报表</span>
+                        <span class="tag">实时计算</span>
+                    </div>
+                </div>
+                <div class="card service-card">
+                    <div class="service-icon">🤖</div>
+                    <h3>人工智能</h3>
+                    <p>机器学习、自然语言处理、计算机视觉等 AI 能力落地应用。</p>
+                    <div class="tag-list">
+                        <span class="tag">机器学习</span>
+                        <span class="tag">NLP</span>
+                        <span class="tag">CV</span>
+                    </div>
+                </div>
+            </div>
+            <div class="section-more">
+                <a class="btn btn-primary" href="services.html">查看全部服务 →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ 4. 新闻动态 ============ -->
+    <section class="section">
+        <div class="container">
+            <div class="section-head">
+                <h2>新闻动态</h2>
+                <p>了解鸿芯科技的最新消息</p>
+            </div>
+            <div class="grid grid-3">
+                <a class="card article-card" href="article-detail.html">
+                    <div class="article-meta">
+                        <span class="tag tag-primary">公司动态</span>
+                        <span class="article-date">2026-08-10</span>
+                    </div>
+                    <h3>鸿芯科技完成 B 轮融资，加速云计算产品布局</h3>
+                    <p>近日，鸿芯科技宣布完成数亿元 B 轮融资，资金将用于核心产品研发与市场拓展。</p>
+                    <span class="article-more">阅读全文 →</span>
+                </a>
+                <a class="card article-card" href="article-detail.html">
+                    <div class="article-meta">
+                        <span class="tag tag-primary">产品发布</span>
+                        <span class="article-date">2026-07-28</span>
+                    </div>
+                    <h3>鸿芯科技发布新一代 AI 分析平台 3.0</h3>
+                    <p>新一代 AI 分析平台 3.0 正式发布，带来更强大的自然语言查询与实时分析能力。</p>
+                    <span class="article-more">阅读全文 →</span>
+                </a>
+                <a class="card article-card" href="article-detail.html">
+                    <div class="article-meta">
+                        <span class="tag tag-primary">合作交流</span>
+                        <span class="article-date">2026-07-15</span>
+                    </div>
+                    <h3>鸿芯科技与多所高校共建人工智能联合实验室</h3>
+                    <p>深化产学研合作，共同培养 AI 领域高素质人才，推动技术成果转化。</p>
+                    <span class="article-more">阅读全文 →</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ 页脚 ============ -->
+    {% include "default/public/page_footer.html"%}
+</body> 
+</html>

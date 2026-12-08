@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }}</title>
+    <link rel="stylesheet" href="/static/css/category_add.css">
+</head>
+<body>
+    <!-- 侧边栏 -->
+    {% include "admin/public/page_sidebar.html" %}
+
+    <div class="overlay" id="overlay"></div>
+
+    <div class="main">
+        <!-- 顶栏 -->
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="menu-toggle" id="menuToggle">☰</button>
+                <div class="topbar-title">
+                    <h1>新增分类</h1>
+                    <p>内容管理 / 文章分类 / 新增分类</p>
+                </div>
+            </div>
+            {% include "admin/public/topbar_user.html" %}
+        </header>
+
+        <!-- 内容 -->
+        <main class="content">
+            <div class="content-inner">
+                <form id="categoryForm"  action="/admin/category/doAdd" method="post">
+                    <!-- 基本信息 -->
+                    <div class="panel">
+                        <div class="panel-title">基本信息</div>
+                        <div class="form-group">
+                            <label for="name">分类名称<span class="required">*</span></label>
+                            <input type="text" id="name" name="name" class="form-control" placeholder="请输入分类名称，如：公司动态">
+                        </div>
+                        
+                        <div class="form-row">
+                             
+                            <div class="form-group">
+                                <label for="status">状态</label>
+                                <select id="status" class="form-control" name="status">
+                                    <option value="1">启用</option>
+                                    <option value="0">停用</option>
+                                </select>
+                            </div>
+                        </div>                        
+                    </div>
+
+                    <!-- 操作按钮 -->
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">保存分类</button>
+                        <a href="/admin/category/" class="btn btn-ghost">取消</a>
+                    </div>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    
+</body>
+</html>

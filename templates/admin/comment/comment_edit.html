@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>回复留言</title>
+    <link rel="stylesheet" href="/static/css/comment_edit.css">
+</head>
+<body>
+    <!-- 侧边栏 -->
+    {% include "admin/public/page_sidebar.html" %}
+
+    <div class="overlay" id="overlay"></div>
+
+    <div class="main">
+        <!-- 顶栏 -->
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="menu-toggle" id="menuToggle">☰</button>
+                <div class="topbar-title">
+                    <h1>回复留言</h1>
+                    <p>内容管理 / 留言管理 / 回复留言</p>
+                </div>
+            </div>
+            {% include "admin/public/topbar_user.html" %}
+        </header>
+
+        <!-- 内容 -->
+        <main class="content">
+            <div class="content-inner">
+                <form id="commentForm" onsubmit="return submitForm(event)">
+                    <!-- 原留言 -->
+                    <div class="panel">
+                        <div class="panel-title">原留言内容</div>
+                        <div class="msg-card">
+                            <div class="msg-meta">
+                                <span>用户：<strong>李同学</strong></span>
+                                <span>留言时间：2026-08-18 14:32</span>
+                                <span>关联文章：<a href="#" style="color:var(--accent);">鸿芯科技发布新一代 AI 分析平台 3.0</a></span>
+                            </div>
+                            <div class="msg-content">请问 AI 分析平台 3.0 什么时候开放试用？我们公司目前有 200+ 数据节点，是否能够支持？</div>
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label>审核状态</label>
+                            <div class="radio-group">
+                                <label><input type="radio" name="status" value="approved" checked> 通过</label>
+                                <label><input type="radio" name="status" value="pending"> 待审核</label>
+                                <label><input type="radio" name="status" value="rejected"> 驳回</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 回复 -->
+                    <div class="panel">
+                        <div class="panel-title">管理员回复</div>
+                        <div class="form-group">
+                            <label for="replyUser">回复人</label>
+                            <input type="text" id="replyUser" class="form-control" value="管理员" readonly>
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label for="reply">回复内容<span class="required">*</span></label>
+                            <textarea id="reply" class="form-control" placeholder="请输入回复内容，回复后将展示在前台留言区...">感谢您的关注！AI 分析平台 3.0 将于 9 月初开放公测，支持千级数据节点，完全满足您公司的需求。届时可在官网申请试用。</textarea>
+                        </div>
+                    </div>
+
+                    <!-- 操作按钮 -->
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">保存回复</button>
+                        <a href="/admin/comment/" class="btn btn-ghost">取消</a>
+                    </div>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // 侧边栏
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('overlay');
+        document.getElementById('menuToggle').addEventListener('click', () => {
+            sidebar.classList.toggle('open');
+            overlay.classList.toggle('show');
+        });
+        overlay.addEventListener('click', () => {
+            sidebar.classList.remove('open');
+            overlay.classList.remove('show');
+        });
+
+        function submitForm(e) {
+            e.preventDefault();
+            const reply = document.getElementById('reply');
+            reply.classList.remove('error');
+            if (!reply.value.trim()) {
+                reply.classList.add('error');
+                alert('请填写回复内容');
+                return false;
+            }
+            // TODO: 调用后端回复留言接口
+            alert('回复保存成功');
+            window.location.href = '/admin/comment/';
+            return false;
+        }
+    </script>
+</body>
+</html>

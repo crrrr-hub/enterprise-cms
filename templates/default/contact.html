@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>联系我们 - 鸿芯科技</title>
+    <meta name="description" content="联系鸿芯科技，获取云计算与人工智能解决方案咨询服务。">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+    <!-- ============ 顶部导航栏 ============ -->
+   {% include "default/public/page_header.html"%}
+
+
+    <!-- ============ 页头横幅 ============ -->
+    <section class="page-header">
+        <div class="page-header-inner">
+            <h1>联系我们</h1>
+            <p>期待与您携手，共创数智未来</p>
+        </div>
+    </section>
+
+    <!-- ============ 联系信息 + 表单 ============ -->
+    <section class="section">
+        <div class="container">
+            <div class="contact-layout">
+
+                <!-- 左侧：联系信息 -->
+                <div class="contact-info">
+                    <h2>联系方式</h2>
+                    <ul class="contact-info-list">
+                        <li>
+                            <span class="ci-icon">📍</span>
+                            <div><strong>公司地址</strong><p>北京市海淀区中关村科技园 88 号</p></div>
+                        </li>
+                        <li>
+                            <span class="ci-icon">📞</span>
+                            <div><strong>联系电话</strong><p>400-1688-930</p></div>
+                        </li>
+                        <li>
+                            <span class="ci-icon">✉️</span>
+                            <div><strong>电子邮箱</strong><p>contact@yunqi.com</p></div>
+                        </li>
+                        <li>
+                            <span class="ci-icon">🕐</span>
+                            <div><strong>工作时间</strong><p>周一至周五 9:00 - 18:00</p></div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- 右侧：在线留言表单  name  company  email  phone subject message -->
+                <div class="contact-form card">
+                    
+                    <h2>在线留言</h2>
+                    <p class="form-tip">填写以下信息，我们的顾问将在 1 个工作日内与您联系（* 为必填项）</p>
+                    <!-- <p>{{success}}</p> -->
+                    <form action="/addContact" method="post" id="contactForm" novalidate>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="name">姓名 *</label>
+                                <input type="text" id="name" name="name" placeholder="请输入您的姓名">
+                                <span class="error-msg"></span>
+                            </div>
+                            <div class="form-group">
+                                <label for="company">公司名称</label>
+                                <input type="text" id="company" name="company" placeholder="请输入公司名称">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="email">邮箱 *</label>
+                                <input type="email" id="email" name="email" placeholder="请输入邮箱地址">
+                                <span class="error-msg"></span>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">联系电话</label>
+                                <input type="text" id="phone" name="phone" placeholder="请输入手机号">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="subject">咨询类型</label>
+                            <select id="subject" name="subject">
+                                <option value="业务咨询">业务咨询</option>
+                                <option value="技术支持">技术支持</option>
+                                <option value="商务合作">商务合作</option>
+                                <option value="其他">其他</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">留言内容 *</label>
+                            <textarea id="message" name="message" rows="5" placeholder="请描述您的需求..."></textarea>
+                            <span class="error-msg"></span>
+                        </div>
+
+                        <div class="form-group form-check">
+                            <input type="checkbox" id="agree" name="agree" value="yes">
+                            <label for="agree">我已阅读并同意《隐私政策》</label>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-block">提交留言</button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ 页脚 ============ -->
+    {% include "default/public/page_footer.html"%}
+</body>
+</html>

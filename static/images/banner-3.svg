@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" width="1920" height="1080">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1a0533"/>
+      <stop offset="0.55" stop-color="#33206b"/>
+      <stop offset="1" stop-color="#2f6bff"/>
+    </linearGradient>
+    <radialGradient id="glowA" cx="0.5" cy="0.45" r="0.55">
+      <stop offset="0" stop-color="#7c3aed" stop-opacity="0.4"/>
+      <stop offset="1" stop-color="#7c3aed" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx="0.85" cy="0.85" r="0.4">
+      <stop offset="0" stop-color="#22d3ee" stop-opacity="0.3"/>
+      <stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="shieldGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#bfd4ff" stop-opacity="0.06"/>
+    </linearGradient>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="24"/>
+    </filter>
+  </defs>
+
+  <!-- 背景 -->
+  <rect width="1920" height="1080" fill="url(#bg)"/>
+  <rect width="1920" height="1080" fill="url(#glowA)"/>
+  <rect width="1920" height="1080" fill="url(#glowB)"/>
+
+  <!-- 同心圆（雷达/护盾光环） -->
+  <g fill="none" stroke="#ffffff" opacity="0.14">
+    <circle cx="1460" cy="420" r="120" stroke-width="2"/>
+    <circle cx="1460" cy="420" r="200" stroke-width="1.5"/>
+    <circle cx="1460" cy="420" r="280" stroke-width="1"/>
+    <line x1="1460" y1="140" x2="1460" y2="700" stroke-width="1"/>
+    <line x1="1180" y1="420" x2="1740" y2="420" stroke-width="1"/>
+  </g>
+  <g fill="#22d3ee">
+    <circle cx="1460" cy="420" r="8"/>
+    <circle cx="1560" cy="360" r="5" opacity="0.8"/>
+    <circle cx="1340" cy="500" r="5" opacity="0.8"/>
+  </g>
+
+  <!-- 中央盾牌 -->
+  <g transform="translate(540, 470)">
+    <path d="M0 -220 L160 -140 L160 60 C160 170 100 250 0 300 C-100 250 -160 170 -160 60 L-160 -140 Z"
+          fill="url(#shieldGrad)" stroke="#ffffff" stroke-width="3" stroke-opacity="0.5"/>
+    <path d="M0 -220 L160 -140 L160 60 C160 170 100 250 0 300 C-100 250 -160 170 -160 60 L-160 -140 Z"
+          fill="url(#shieldGrad)" filter="url(#soft)" opacity="0.6"/>
+    <!-- 盾内对勾 -->
+    <path d="M-70 -10 L-15 45 L85 -55" fill="none" stroke="#22d3ee"
+          stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- 漂浮锁 / 安全图标 -->
+  <g fill="none" stroke="#ffffff" opacity="0.35" stroke-width="4">
+    <rect x="1500" y="760" width="72" height="56" rx="12"/>
+    <path d="M1518 760 v-14 a18 18 0 0 1 36 0 v14"/>
+  </g>
+  <circle cx="1536" cy="786" r="7" fill="#22d3ee" stroke="none" opacity="0.9"/>
+
+  <!-- 粒子 -->
+  <g fill="#ffffff" opacity="0.45">
+    <circle cx="300" cy="240" r="4"/>
+    <circle cx="460" cy="760" r="3"/>
+    <circle cx="1180" cy="240" r="4"/>
+    <circle cx="1320" cy="820" r="3"/>
+    <circle cx="1700" cy="200" r="4"/>
+    <circle cx="220" cy="560" r="3"/>
+  </g>
+</svg>

@@ -1,0 +1,22 @@
+[project]
+name = "fastapi18_cms"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "itying", email = "5681126+itying2@user.noreply.gitee.com" },
+]
+requires-python = ">=3.13"
+dependencies = [
+    "captcha>=0.7.1",
+    "fastapi[standard]>=0.141.1",
+    "itsdangerous>=2.2.0",
+    "jinja2>=3.1.6",
+    "markdown>=3.10.3",
+    "pillow>=12.3.0",
+    "pymysql>=1.2.0",
+]
+
+[[tool.uv.index]]
+url = "https://mirrors.aliyun.com/pypi/simple/"
+default = true

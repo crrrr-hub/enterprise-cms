@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" width="1920" height="1080">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b2447"/>
+      <stop offset="0.55" stop-color="#1e3a8a"/>
+      <stop offset="1" stop-color="#2f6bff"/>
+    </linearGradient>
+    <radialGradient id="glowA" cx="0.18" cy="0.18" r="0.55">
+      <stop offset="0" stop-color="#5b8cff" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#5b8cff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx="0.85" cy="0.85" r="0.5">
+      <stop offset="0" stop-color="#22d3ee" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cloudGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#bfd4ff" stop-opacity="0.08"/>
+    </linearGradient>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="26"/>
+    </filter>
+  </defs>
+
+  <!-- 背景 -->
+  <rect width="1920" height="1080" fill="url(#bg)"/>
+  <rect width="1920" height="1080" fill="url(#glowA)"/>
+  <rect width="1920" height="1080" fill="url(#glowB)"/>
+
+  <!-- 装饰网格点阵 -->
+  <g fill="#ffffff" opacity="0.10">
+    <circle cx="160" cy="180" r="3"/>
+    <circle cx="320" cy="120" r="3"/>
+    <circle cx="1800" cy="220" r="3"/>
+    <circle cx="1680" cy="380" r="4"/>
+    <circle cx="1520" cy="160" r="3"/>
+    <circle cx="240" cy="820" r="3"/>
+    <circle cx="1760" cy="900" r="3"/>
+    <circle cx="420" cy="940" r="3"/>
+  </g>
+
+  <!-- 网络连线（云节点互联） -->
+  <g stroke="#9ec1ff" stroke-width="1.5" opacity="0.35" fill="none">
+    <line x1="1200" y1="250" x2="1420" y2="420"/>
+    <line x1="1420" y1="420" x2="1340" y2="640"/>
+    <line x1="1420" y1="420" x2="1600" y2="520"/>
+    <line x1="1340" y1="640" x2="1560" y2="760"/>
+    <line x1="1200" y1="250" x2="1060" y2="420"/>
+    <line x1="1060" y1="420" x2="1120" y2="620"/>
+    <line x1="1060" y1="420" x2="940" y2="300"/>
+  </g>
+
+  <!-- 网络节点 -->
+  <g fill="#ffffff">
+    <circle cx="1200" cy="250" r="12"/>
+    <circle cx="1420" cy="420" r="15"/>
+    <circle cx="1340" cy="640" r="11"/>
+    <circle cx="1600" cy="520" r="9"/>
+    <circle cx="1560" cy="760" r="9"/>
+    <circle cx="1060" cy="420" r="12"/>
+    <circle cx="1120" cy="620" r="9"/>
+    <circle cx="940" cy="300" r="9"/>
+  </g>
+  <g fill="#5b8cff">
+    <circle cx="1420" cy="420" r="7"/>
+    <circle cx="1200" cy="250" r="5"/>
+    <circle cx="1060" cy="420" r="5"/>
+    <circle cx="1340" cy="640" r="5"/>
+  </g>
+
+  <!-- 云朵 1 -->
+  <g transform="translate(480, 320)">
+    <g fill="url(#cloudGrad)" filter="url(#soft)">
+      <ellipse cx="0" cy="0" rx="150" ry="70"/>
+    </g>
+    <g fill="#ffffff" opacity="0.16">
+      <ellipse cx="0" cy="0" rx="130" ry="60"/>
+      <circle cx="-90" cy="8" r="52"/>
+      <circle cx="88" cy="10" r="58"/>
+      <circle cx="0" cy="-32" r="60"/>
+    </g>
+  </g>
+
+  <!-- 云朵 2（右下，较小） -->
+  <g transform="translate(1150, 820) scale(0.7)">
+    <g fill="#ffffff" opacity="0.12">
+      <ellipse cx="0" cy="0" rx="140" ry="64"/>
+      <circle cx="-85" cy="8" r="50"/>
+      <circle cx="85" cy="10" r="56"/>
+      <circle cx="0" cy="-30" r="58"/>
+    </g>
+  </g>
+
+  <!-- 漂浮粒子 -->
+  <g fill="#ffffff" opacity="0.5">
+    <circle cx="700" cy="620" r="4"/>
+    <circle cx="820" cy="740" r="3"/>
+    <circle cx="980" cy="560" r="5"/>
+    <circle cx="1480" cy="200" r="4"/>
+    <circle cx="1640" cy="680" r="3"/>
+    <circle cx="500" cy="760" r="4"/>
+  </g>
+</svg>

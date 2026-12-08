@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>鸿芯科技完成 B 轮融资，加速云计算产品布局 - 鸿芯科技</title>
+    <meta name="description" content="鸿芯科技宣布完成数亿元 B 轮融资，资金将用于核心产品研发与市场拓展。">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+    <!-- ============ 顶部导航栏 ============ -->
+    {% include "default/public/page_header.html"%}
+
+
+    <!-- ============ 文章详情 ============ -->
+    <article class="article-detail">
+        <div class="container container-narrow">
+            <div class="article-detail-head">
+                <div class="article-meta">
+                    <span class="tag tag-primary">{{article.name}}</span>
+                    <span class="article-date">{{article.add_time|format_date}}</span>
+                    <span class="article-author">{{article.author}}</span>
+                </div>
+                <h1>{{article.title}}</h1>
+            </div>
+
+            <div class="article-detail-content">
+              {{ article.content|markdown|safe }}
+            </div>
+
+            <div class="article-detail-back">
+                <a class="btn btn-outline" href="/articles">← 返回列表</a>
+            </div>
+        </div>
+    </article>
+
+    <!-- ============ 相关阅读 ============ -->
+    <section class="section section-alt">
+        <div class="container">
+            <div class="section-head">
+                <h2>相关阅读</h2>
+            </div>
+            <div class="grid grid-3">
+                
+
+                 {% for article in best_articles %}
+                    <a class="card article-card" href="/articles/{{ article.id }}">
+                        <div class="article-meta">
+                            <span class="tag tag-primary">{{ article.name }}</span>
+                            <span class="article-date">{{article.add_time|format_date}}</span>
+                        </div>
+                        <h3>{{ article.title }}</h3>
+                        <p>{{ article.description }}</p>
+                        <span class="article-more">阅读全文 →</span>
+                    </a>
+                {% endfor %}
+                 
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ 页脚 ============ -->
+    {% include "default/public/page_footer.html"%}
+</body>
+</html>

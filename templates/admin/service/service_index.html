@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }}</title>
+    <link rel="stylesheet" href="/static/css/service_index.css">
+</head>
+<body>
+    <!-- 侧边栏 -->
+    {% include "admin/public/page_sidebar.html" %}
+
+    <div class="overlay" id="overlay"></div>
+
+    <div class="main">
+        <!-- 顶栏 -->
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="menu-toggle" id="menuToggle">☰</button>
+                <div class="topbar-title">
+                    <h1>服务管理</h1>
+                    <p>内容管理 / 服务管理</p>
+                </div>
+            </div>
+            {% include "admin/public/topbar_user.html" %}
+        </header>
+
+        <!-- 内容 -->
+        <main class="content">
+            <div class="panel">
+                <!-- 工具栏 -->
+                <div class="toolbar">
+                    <div class="toolbar-left">
+                        <div class="search-box">
+                            <span class="search-icon">🔍</span>
+                            <input type="text" id="searchInput" placeholder="搜索服务名称...">
+                        </div>
+                        <select class="select" id="statusSelect">
+                            <option value="">全部状态</option>
+                            <option value="已启用">已启用</option>
+                            <option value="已停用">已停用</option>
+                        </select>
+                    </div>
+                    <div class="toolbar-right">
+                        <a href="/admin/product/add" class="btn btn-primary">＋ 新增服务</a>
+                    </div>
+                </div>
+
+                <!-- 表格 -->
+                <div class="table-wrap">
+                    <table class="table" id="serviceTable">
+                        <thead>
+                            <tr>
+                                <th style="width: 90px;">排序</th>
+                                <th style="width: 72px;">图标</th>
+                                <th>服务名称</th>
+                                <th>服务描述</th>
+                                <th>标签</th>
+                                <th>状态</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr data-id="1">
+                                <td>
+                                    <div class="sort-num">
+                                        <span class="sort-val">1</span>
+                                        <span class="sort-arrows">
+                                            <button class="up muted" title="上移">▲</button>
+                                            <button class="down" title="下移">▼</button>
+                                        </span>
+                                    </div>
+                                </td>
+                                <td><div class="icon-cell">☁️</div></td>
+                                <td class="name-cell">云计算服务</td>
+                                <td class="desc-cell">弹性计算、云存储、云网络等基础设施即服务，帮助企业快速上云。</td>
+                                <td>
+                                    <div class="tag-list">
+                                        <span class="tag">IaaS</span>
+                                        <span class="tag">弹性伸缩</span>
+                                        <span class="tag">高可用</span>
+                                    </div>
+                                </td>
+                                <td><span class="badge badge-green">已启用</span></td>
+                                <td>
+                                    <div class="action-links">
+                                        <button class="edit">编辑</button>
+                                        <button class="delete">删除</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr data-id="2">
+                                <td>
+                                    <div class="sort-num">
+                                        <span class="sort-val">2</span>
+                                        <span class="sort-arrows">
+                                            <button class="up" title="上移">▲</button>
+                                            <button class="down" title="下移">▼</button>
+                                        </span>
+                                    </div>
+                                </td>
+                                <td><div class="icon-cell">📊</div></td>
+                                <td class="name-cell">大数据分析</td>
+                                <td class="desc-cell">数据采集、清洗、建模到可视化的一站式大数据平台。</td>
+                                <td>
+                                    <div class="tag-list">
+                                        <span class="tag">数据仓库</span>
+                                        <span class="tag">BI 报表</span>
+                                        <span class="tag">实时计算</span>
+                                    </div>
+                                </td>
+                                <td><span class="badge badge-green">已启用</span></td>
+                                <td>
+                                    <div class="action-links">
+                                        <button class="edit">编辑</button>
+                                        <button class="delete">删除</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr data-id="3">
+                                <td>
+                                    <div class="sort-num">
+                                        <span class="sort-val">3</span>
+                                        <span class="sort-arrows">
+                                            <button class="up" title="上移">▲</button>
+                                            <button class="down" title="下移">▼</button>
+                                        </span>
+                                    </div>
+                                </td>
+                                <td><div class="icon-cell">🤖</div></td>
+                                <td class="name-cell">人工智能</td>
+                                <td class="desc-cell">机器学习、自然语言处理、计算机视觉等 AI 能力落地应用。</td>
+                                <td>
+                                    <div class="tag-list">
+                                        <span class="tag">机器学习</span>
+                                        <span class="tag">NLP</span>
+                                        <span class="tag">CV</span>
+                                    </div>
+                                </td>
+                                <td><span class="badge badge-green">已启用</span></td>
+                                <td>
+                                    <div class="action-links">
+                                        <button class="edit">编辑</button>
+                                        <button class="delete">删除</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr data-id="4">
+                                <td>
+                                    <div class="sort-num">
+                                        <span class="sort-val">4</span>
+                                        <span class="sort-arrows">
+                                            <button class="up" title="上移">▲</button>
+                                            <button class="down" title="下移">▼</button>
+                                        </span>
+                                    </div>
+                                </td>
+                                <td><div class="icon-cell">🔄</div></td>
+                                <td class="name-cell">数字化转型</td>
+                                <td class="desc-cell">业务流程再造与信息化建设，助力传统企业数字化升级。</td>
+                                <td>
+                                    <div class="tag-list">
+                                        <span class="tag">流程优化</span>
+                                        <span class="tag">中台建设</span>
+                                        <span class="tag">咨询</span>
+                                    </div>
+                                </td>
+                                <td><span class="badge badge-green">已启用</span></td>
+                                <td>
+                                    <div class="action-links">
+                                        <button class="edit">编辑</button>
+                                        <button class="delete">删除</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr data-id="5">
+                                <td>
+                                    <div class="sort-num">
+                                        <span class="sort-val">5</span>
+                                        <span class="sort-arrows">
+                                            <button class="up" title="上移">▲</button>
+                                            <button class="down" title="下移">▼</button>
+                                        </span>
+                                    </div>
+                                </td>
+                                <td><div class="icon-cell">🔐</div></td>
+                                <td class="name-cell">网络安全</td>
+                                <td class="desc-cell">渗透测试、安全审计、等保合规，构建纵深防御体系。</td>
+                                <td>
+                                    <div class="tag-list">
+                                        <span class="tag">渗透测试</span>
+                                        <span class="tag">等保</span>
+                                        <span class="tag">SOC</span>
+                                    </div>
+                                </td>
+                                <td><span class="badge badge-green">已启用</span></td>
+                                <td>
+                                    <div class="action-links">
+                                        <button class="edit">编辑</button>
+                                        <button class="delete">删除</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr data-id="6">
+                                <td>
+                                    <div class="sort-num">
+                                        <span class="sort-val">6</span>
+                                        <span class="sort-arrows">
+                                            <button class="up" title="上移">▲</button>
+                                            <button class="down muted" title="下移">▼</button>
+                                        </span>
+                                    </div>
+                                </td>
+                                <td><div class="icon-cell">🌐</div></td>
+                                <td class="name-cell">物联网平台</td>
+                                <td class="desc-cell">设备接入、数据采集与远程管控，让万物互联互通。</td>
+                                <td>
+                                    <div class="tag-list">
+                                        <span class="tag">IoT</span>
+                                        <span class="tag">边缘计算</span>
+                                        <span class="tag">设备管理</span>
+                                    </div>
+                                </td>
+                                <td><span class="badge badge-red">已停用</span></td>
+                                <td>
+                                    <div class="action-links">
+                                        <button class="edit">编辑</button>
+                                        <button class="delete">删除</button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="tip">
+                    💡 提示：服务顺序按「排序」字段从小到大排列；点击 ▲ / ▼ 可调整顺序，保存后前台「产品服务」页即时生效。
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // 侧边栏
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('overlay');
+        document.getElementById('menuToggle').addEventListener('click', () => {
+            sidebar.classList.toggle('open');
+            overlay.classList.toggle('show');
+        });
+        overlay.addEventListener('click', () => {
+            sidebar.classList.remove('open');
+            overlay.classList.remove('show');
+        });
+
+        // 行内操作：编辑 / 删除
+        document.querySelectorAll('#serviceTable tbody tr').forEach(row => {
+            row.querySelector('.edit').addEventListener('click', () => {
+                // TODO: 接入后端编辑接口，传递服务 ID
+                window.location.href = '/admin/product/edit';
+            });
+
+            row.querySelector('.delete').addEventListener('click', () => {
+                if (confirm('确定要删除该服务吗？删除后前台将不再展示。')) {
+                    // TODO: 调用后端删除接口
+                    row.remove();
+                    refreshSort();
+                }
+            });
+        });
+
+        // 排序：上移 / 下移
+        document.querySelectorAll('#serviceTable tbody tr').forEach(row => {
+            row.querySelector('.up').addEventListener('click', () => moveRow(row, -1));
+            row.querySelector('.down').addEventListener('click', () => moveRow(row, 1));
+        });
+
+        function moveRow(row, dir) {
+            const tbody = row.parentElement;
+            const rows = Array.from(tbody.querySelectorAll('tr'));
+            const idx = rows.indexOf(row);
+            const target = rows[idx + dir];
+            if (!target) return;
+            tbody.insertBefore(dir > 0 ? target : row, dir > 0 ? row : target);
+            refreshSort();
+        }
+
+        function refreshSort() {
+            const rows = Array.from(document.querySelectorAll('#serviceTable tbody tr'));
+            rows.forEach((row, i) => {
+                row.querySelector('.sort-val').textContent = i + 1;
+                const up = row.querySelector('.up');
+                const down = row.querySelector('.down');
+                up.classList.toggle('muted', i === 0);
+                down.classList.toggle('muted', i === rows.length - 1);
+            });
+        }
+
+        // 搜索（演示）
+        const searchInput = document.getElementById('searchInput');
+        searchInput.addEventListener('input', () => {
+            const kw = searchInput.value.trim().toLowerCase();
+            document.querySelectorAll('#serviceTable tbody tr').forEach(row => {
+                const name = row.querySelector('.name-cell').textContent.toLowerCase();
+                row.style.display = name.includes(kw) ? '' : 'none';
+            });
+        });
+
+        // 状态筛选（演示）
+        const statusSelect = document.getElementById('statusSelect');
+        statusSelect.addEventListener('change', () => {
+            const val = statusSelect.value;
+            document.querySelectorAll('#serviceTable tbody tr').forEach(row => {
+                const status = row.querySelector('.badge').textContent;
+                row.style.display = (!val || status === val) ? '' : 'none';
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }}</title>
+    <link rel="stylesheet" href="/static/css/category_index.css">
+</head>
+<body>
+    <!-- 侧边栏 -->
+    {% include "admin/public/page_sidebar.html" %}
+
+    <div class="overlay" id="overlay"></div>
+
+    <div class="main">
+        <!-- 顶栏 -->
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="menu-toggle" id="menuToggle">☰</button>
+                <div class="topbar-title">
+                    <h1>文章分类</h1>
+                    <p>内容管理 / 文章分类</p>
+                </div>
+            </div>
+            {% include "admin/public/topbar_user.html" %}
+        </header>
+
+        <!-- 内容 -->
+        <main class="content">
+            <div class="panel">
+                <!-- 工具栏 -->
+                <div class="toolbar">
+                    <div class="toolbar-left">
+                        <div class="search-box">
+                            <span class="search-icon">🔍</span>
+                           <form action="/admin/category" method="get">
+                                    <input type="text" id="searchInput" name="keyword" value="{{keyword}}" placeholder="搜索分类名称...">
+                                    <input type="submit" value="提交">
+                           </form>
+                        </div>
+                    </div>
+                    <a href="/admin/category/add" class="btn btn-primary">＋ 新增分类</a>
+                </div>
+
+                <!-- 表格 -->
+                <div class="table-wrap">
+                    <table class="table" id="categoryTable">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>分类名称</th>                                 
+                               
+                                <th>状态</th>
+                                <th style="width: 160px">操作</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for cate in cate_list %}
+                            <tr>
+                                <td>{{ cate.id }}</td>
+                                <td class="name-cell">{{ cate.name }}</td>
+                               
+                                <td>
+                                    {% if cate.status == 1 %}
+                                    <span class="badge badge-green">启用</span>
+                                    {% else %}
+                                    <span class="badge badge-red">停用</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <div class="action-links">
+                                        <a href="/admin/category/edit?id={{ cate.id }}">编辑</a>
+                                        <a href="#" class="delete" data-id="{{ cate.id }}">删除</a>
+                                    </div>
+                                </td>
+                            </tr>
+                            {% else %}
+                            <tr>
+                                <td colspan="7" class="empty">暂无分类数据</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+
+
+                {{ pagination(total, page, pagesize,"/admin/category/?keyword="+keyword) }}
+
+                <div class="tip">
+                    💡 提示：删除分类前请先迁移该分类下的文章，否则将无法删除。
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+    
+        // 删除
+        document.querySelectorAll('.delete').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                if (confirm('确定要删除该分类吗？请先确保该分类下没有文章。')) {
+                    window.location.href = "/admin/category/delete?id=" + link.getAttribute('data-id');
+                }
+            });
+        });
+      
+    </script>
+</body>
+</html>

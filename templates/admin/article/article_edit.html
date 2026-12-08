@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>编辑文章</title>
+    <link rel="stylesheet" href="/static/css/article_edit.css">
+</head>
+<body>
+    <!-- 侧边栏 -->
+    {% include "admin/public/page_sidebar.html" %}
+
+    <div class="overlay" id="overlay"></div>
+
+    <div class="main">
+        <!-- 顶栏 -->
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="menu-toggle" id="menuToggle">☰</button>
+                <div class="topbar-title">
+                    <h1>编辑文章</h1>
+                    <p>内容管理 / 文章管理 / 编辑文章</p>
+                </div>
+            </div>
+            {% include "admin/public/topbar_user.html" %}
+        </header>
+
+        <!-- 内容 -->
+        <main class="content">
+            <div class="content-inner">
+                <form id="articleForm" action="/admin/article/doEdit" method="post" enctype="multipart/form-data" onsubmit="return submitForm(event)">
+                    <input type="hidden" name="id" value="{{ article.id }}">
+                    <input type="hidden" name="sort" value="{{ article.sort }}">
+                    <input type="hidden" name="old_cover" value="{{ article.cover or '' }}">
+                    <input type="hidden" name="return_url" value="{{ return_url }}">
+                    <!-- 基本信息 -->
+                    <div class="panel">
+                        <div class="panel-title">基本信息</div>
+                        <div class="form-group">
+                            <label for="title">文章标题<span class="required">*</span></label>
+                            <input type="text" id="title" name="title" class="form-control" value="{{ article.title }}">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="category">文章分类<span class="required">*</span></label>
+                                <select id="category" name="category" class="form-control">
+                                    <option value="">请选择分类</option>
+                                    {% for cate in cate_list %}
+                                    <option value="{{ cate.id }}" {% if article.cid == cate.id %}selected{% endif %}>{{ cate.name }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="author">作者</label>
+                                <input type="text" id="author" name="author" class="form-control" value="{{ article.author }}">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>封面图</label>
+                            <div class="upload-area" id="uploadArea">
+                                <input type="file" id="coverInput" name="cover" accept="image/*">
+                                <span class="up-icon">🖼️</span>
+                                点击上传新封面图，支持 JPG / PNG / SVG
+                                <div class="form-hint" id="coverName"></div>
+                            </div>
+                            <div class="cover-preview" id="coverPreview">
+                                {% if article.cover %}
+                                <img src="{{ article.cover }}" alt="当前封面">
+                                {% endif %}
+                                <div class="cover-actions">
+                                    <a href="#" id="changeCover">更换封面</a>
+                                    <a href="#" class="del" id="removeCover">移除封面</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 文章内容 -->
+                    <div class="panel">
+                        <div class="panel-title">文章内容</div>
+                        <div class="form-group">
+                            <label for="summary">摘要</label>
+                            <textarea id="summary" name="summary" class="form-control" style="min-height: 70px;">{{ article.description }}</textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="content">正文内容（Markdown格式）<span class="required">*</span></label>
+                            {{ markdown_editor(name='content', value=article.content) }}
+                        </div>
+                    </div>
+
+                    <!-- 发布设置 -->
+                    <div class="panel">
+                        <div class="panel-title">发布设置</div>
+                        <div class="form-group">
+                            <label>状态</label>
+                            <div class="radio-group">
+                                <label><input type="radio" name="status" value="published" {% if article.status == 1 %}checked{% endif %}> 已发布</label>
+                                <label><input type="radio" name="status" value="draft" {% if article.status != 1 %}checked{% endif %}> 切换为草稿</label>
+                            </div>
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <div class="check-group">
+                                <input type="checkbox" id="isTop" name="is_best" value="1" {% if article.is_best == 1 %}checked{% endif %}>
+                                <label for="isTop">置顶文章（在列表页顶部展示）</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 操作按钮 -->
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">保存修改</button>
+                        <a href="/admin/article/" class="btn btn-ghost">取消</a>
+                    </div>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // 侧边栏
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('overlay');
+        document.getElementById('menuToggle').addEventListener('click', () => {
+            sidebar.classList.toggle('open');
+            overlay.classList.toggle('show');
+        });
+        overlay.addEventListener('click', () => {
+            sidebar.classList.remove('open');
+            overlay.classList.remove('show');
+        });
+
+        // 封面上传
+        const uploadArea = document.getElementById('uploadArea');
+        const coverInput = document.getElementById('coverInput');
+        const coverPreview = document.getElementById('coverPreview');
+
+        document.getElementById('changeCover').addEventListener('click', (e) => {
+            e.preventDefault();
+            coverInput.click();
+        });
+        uploadArea.addEventListener('click', () => coverInput.click());
+        document.getElementById('removeCover').addEventListener('click', (e) => {
+            e.preventDefault();
+            if (confirm('确定要移除当前封面图吗？')) {
+                coverPreview.style.display = 'none';
+            }
+        });
+
+        function submitForm(e) {
+            e.preventDefault();
+            const title = document.getElementById('title');
+            const category = document.getElementById('category');
+            const content = document.querySelector('textarea[name="content"]');
+            let ok = true;
+
+            [title, category, content].forEach(el => el.classList.remove('error'));
+
+            if (!title.value.trim()) { title.classList.add('error'); ok = false; }
+            if (!category.value) { category.classList.add('error'); ok = false; }
+            if (!content.value.trim()) { content.classList.add('error'); ok = false; }
+
+            if (!ok) {
+                alert('请填写必填项（带 * 的字段）');
+                return false;
+            }
+
+            // 校验通过，交由后端 doEdit 处理数据并跳转
+            document.getElementById('articleForm').submit();
+            return false;
+        }
+    </script>
+</body>
+</html>

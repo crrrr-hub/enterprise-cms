@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>新增留言</title>
+    <link rel="stylesheet" href="/static/css/comment_add.css">
+</head>
+<body>
+    <!-- 侧边栏 -->
+    {% include "admin/public/page_sidebar.html" %}
+
+    <div class="overlay" id="overlay"></div>
+
+    <div class="main">
+        <!-- 顶栏 -->
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="menu-toggle" id="menuToggle">☰</button>
+                <div class="topbar-title">
+                    <h1>新增留言</h1>
+                    <p>内容管理 / 留言管理 / 新增留言</p>
+                </div>
+            </div>
+            {% include "admin/public/topbar_user.html" %}
+        </header>
+
+        <!-- 内容 -->
+        <main class="content">
+            <div class="content-inner">
+                <form id="commentForm" onsubmit="return submitForm(event)">
+                    <!-- 基本信息 -->
+                    <div class="panel">
+                        <div class="panel-title">留言信息</div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="user">留言用户<span class="required">*</span></label>
+                                <input type="text" id="user" class="form-control" placeholder="请输入留言用户名称">
+                            </div>
+                            <div class="form-group">
+                                <label for="article">关联文章</label>
+                                <select id="article" class="form-control">
+                                    <option value="">不关联文章（独立留言）</option>
+                                    <option value="1">鸿芯科技发布新一代 AI 分析平台 3.0</option>
+                                    <option value="2">鸿芯科技发布新一代企业级云平台</option>
+                                    <option value="3">2024 半年度技术总结</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label for="content">留言内容<span class="required">*</span></label>
+                            <textarea id="content" class="form-control" placeholder="请输入留言内容..."></textarea>
+                        </div>
+                    </div>
+
+                    <!-- 状态设置 -->
+                    <div class="panel">
+                        <div class="panel-title">状态设置</div>
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label>审核状态</label>
+                            <div class="radio-group">
+                                <label><input type="radio" name="status" value="approved" checked> 直接通过</label>
+                                <label><input type="radio" name="status" value="pending"> 待审核</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 操作按钮 -->
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">保存留言</button>
+                        <a href="/admin/comment/" class="btn btn-ghost">取消</a>
+                    </div>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // 侧边栏
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('overlay');
+        document.getElementById('menuToggle').addEventListener('click', () => {
+            sidebar.classList.toggle('open');
+            overlay.classList.toggle('show');
+        });
+        overlay.addEventListener('click', () => {
+            sidebar.classList.remove('open');
+            overlay.classList.remove('show');
+        });
+
+        function submitForm(e) {
+            e.preventDefault();
+            const user = document.getElementById('user');
+            const content = document.getElementById('content');
+            let ok = true;
+
+            [user, content].forEach(el => el.classList.remove('error'));
+
+            if (!user.value.trim()) { user.classList.add('error'); ok = false; }
+            if (!content.value.trim()) { content.classList.add('error'); ok = false; }
+
+            if (!ok) {
+                alert('请填写必填项（带 * 的字段）');
+                return false;
+            }
+
+            // TODO: 调用后端新增留言接口
+            alert('留言保存成功');
+            window.location.href = '/admin/comment/';
+            return false;
+        }
+    </script>
+</body>
+</html>

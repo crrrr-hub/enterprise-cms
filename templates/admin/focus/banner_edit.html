@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>编辑轮播图</title>
+    <link rel="stylesheet" href="/static/css/banner_edit.css">
+</head>
+<body>
+    <!-- 侧边栏 -->
+    {% include "admin/public/page_sidebar.html" %}
+
+    <div class="overlay" id="overlay"></div>
+
+    <div class="main">
+        <!-- 顶栏 -->
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="menu-toggle" id="menuToggle">☰</button>
+                <div class="topbar-title">
+                    <h1>编辑轮播图</h1>
+                    <p>内容管理 / 轮播图管理 / 编辑轮播图</p>
+                </div>
+            </div>
+            {% include "admin/public/topbar_user.html" %}
+        </header>
+
+        <!-- 内容 -->
+        <main class="content">
+            <div class="content-inner">
+                <form id="bannerForm" action="/admin/focus/doEdit" method="post" enctype="multipart/form-data" onsubmit="return submitForm(event)">
+                    <input type="hidden" name="id" value="{{focus.id}}">
+                    <!-- 基本信息 -->
+                    <div class="panel">
+                        <div class="panel-title">基本信息</div>
+                        <div class="form-group">
+                            <label for="title">轮播图标题<span class="required">*</span></label>
+                            <input type="text" id="title" name="title" class="form-control" value="{{focus.title}}">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="link">跳转链接</label>
+                                <input type="text" id="link"  name="button_link" class="form-control" value="{{focus.button_link}}">
+                            </div>
+                            <div class="form-group">
+                                <label for="sort">排序</label>
+                                <input type="number" id="sort" class="form-control" name="sort" value="{{focus.sort}}" min="1">
+                                <div class="form-hint">数字越小越靠前</div>
+                            </div>
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label>状态</label>
+                            <div class="radio-group">
+                                <label><input type="radio" name="status" value="1" {%if focus.status==1%} checked {%endif%}> 启用</label>
+                                <label><input type="radio" name="status" value="0" {%if focus.status==0%} checked {%endif%}> 停用</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 轮播图图片 -->
+                    <div class="panel">
+                        <div class="panel-title">轮播图图片</div>
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label>图片</label>
+                            <div class="upload-area" id="uploadArea">
+                                <input type="file" id="coverInput" name="image" accept="image/*">
+                                <span class="up-icon">🖼️</span>
+                                点击上传新图片，建议尺寸 1920×720px
+                                <div class="form-hint" id="coverName"></div>
+                            </div>
+                            <div class="cover-preview" id="coverPreview">
+                                <img src="{{focus.image}}" alt="当前轮播图">
+                                <div class="cover-actions">
+                                    <a href="#" id="changeCover">更换图片</a>
+                                    <a href="#" class="del" id="removeCover">移除图片</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 操作按钮 -->
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">保存修改</button>
+                        <a href="/admin/focus/" class="btn btn-ghost">取消</a>
+                    </div>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // 侧边栏
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('overlay');
+        document.getElementById('menuToggle').addEventListener('click', () => {
+            sidebar.classList.toggle('open');
+            overlay.classList.toggle('show');
+        });
+        overlay.addEventListener('click', () => {
+            sidebar.classList.remove('open');
+            overlay.classList.remove('show');
+        });
+
+        // 图片上传
+        const uploadArea = document.getElementById('uploadArea');
+        const coverInput = document.getElementById('coverInput');
+        const coverName = document.getElementById('coverName');
+        const coverPreview = document.getElementById('coverPreview');
+
+        document.getElementById('changeCover').addEventListener('click', (e) => {
+            e.preventDefault();
+            coverInput.click();
+        });
+        uploadArea.addEventListener('click', () => coverInput.click());
+        coverInput.addEventListener('change', () => {
+            if (coverInput.files.length) {
+                coverName.textContent = '已选择：' + coverInput.files[0].name;
+            } else {
+                coverName.textContent = '';
+            }
+        });
+        document.getElementById('removeCover').addEventListener('click', (e) => {
+            e.preventDefault();
+            if (confirm('确定要移除当前轮播图吗？')) {
+                coverPreview.style.display = 'none';
+            }
+        });
+
+        function submitForm(e) {
+            // 组织默认行为
+            e.preventDefault();
+            const title = document.getElementById('title');
+            title.classList.remove('error');
+            if (!title.value.trim()) {
+                title.classList.add('error');
+                alert('请填写轮播图标题');
+                return false;
+            }
+            // TODO: 调用后端修改轮播图接口
+            // 提交
+            document.getElementById('bannerForm').submit();
+            
+        }
+    </script>
+</body>
+</html>

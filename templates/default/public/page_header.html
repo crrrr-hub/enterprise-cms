@@ -1,0 +1,27 @@
+<header class="navbar" id="navbar">
+        <div class="navbar-inner">
+            <a href="/" class="logo">
+                <span class="logo-icon">☁️</span>
+                <span class="logo-text">鸿芯<span>科技</span></span>
+            </a>
+
+            <!-- 移动端菜单按钮 -->
+            <button class="nav-toggle" id="navToggle" aria-label="展开菜单">
+                <span></span><span></span><span></span>
+            </button>
+
+            <nav class="nav-links" id="navLinks">
+                <!-- <a href="/" class="active">首页</a> -->
+              
+                {% for itme in nav_list %}
+                    {% if itme.href %}
+                        {% if itme.key==key %}
+                            <a class="active" href="{{itme.href}}">{{itme.name}}</a>
+                        {% else %}
+                            <a href="{{itme.href}}">{{itme.name}}</a>
+                        {% endif %}
+                    {% endif %}
+                {% endfor %}
+            </nav>
+        </div>
+</header>

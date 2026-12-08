@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>新闻动态 - 鸿芯科技</title>
+    <meta name="description" content="关注鸿芯科技最新资讯与行业洞察。">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+    <!-- ============ 顶部导航栏 ============ -->
+    {% include "default/public/page_header.html"%}
+
+    <!-- ============ 页头横幅 ============ -->
+    <section class="page-header">
+        <div class="page-header-inner">
+            <h1>新闻动态</h1>
+            <p>关注鸿芯科技最新资讯与行业洞察</p>
+        </div>
+    </section>
+
+    <!-- ============ 文章列表 ============ -->
+    <section class="section">
+        <div class="container">
+            <div class="article-list">
+                {% for article in articles%}
+                    <a class="article-row" href="/articles/{{article.id}}">
+                        <div class="article-row-body">
+                            <div class="article-meta">
+                                <span class="tag tag-primary">{{article.name}}</span>
+                                <span class="article-date">{{article.add_time|format_date}}</span>
+                                <span class="article-author">{{article.author}}</span>
+                            </div>
+                            <h3>{{article.title}}</h3>
+                            <p>{{article.description}}</p>
+                        </div>
+                        <div class="article-row-arrow">→</div>
+                    </a>
+                {% endfor%}
+
+                {{ pagination(total, page, page_size) }}
+
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ 页脚 ============ -->
+    {% include "default/public/page_footer.html"%}
+</body>
+</html>

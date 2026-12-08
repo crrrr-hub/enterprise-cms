@@ -1,0 +1,32 @@
+ <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-col footer-brand">
+                <div class="footer-logo">☁️ 鸿芯科技</div>
+                <p>鸿芯智谷由深耕职业教育<strong>十三载</strong>的<strong>行业资深高管</strong>与<strong>AI领域顶尖专家</strong>联合创立，团队拥有完整一线产教落地实操经验，联动布局<strong>深圳、武汉、郑州</strong>三大校区，专注深耕产教融合与智能科技赛道。</p>
+            </div>
+            <div class="footer-col">
+                <h4>快速导航</h4>
+                <ul>
+                    {% for itme in nav_list or [] %}
+                    {% if itme.href %}
+                    <li><a href="{{itme.href}}">{{itme.name}}</a></li>
+                    {% endif %}
+                    {% endfor %}
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>联系我们</h4>
+                <ul>
+                    <li>📍 北京市海淀区中关村科技园</li>
+                    <li>📞 400-1688-930</li>
+                    <li>✉️ contact@yunqi.com</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 鸿芯科技 HongXin Technology. 保留所有权利。</p>
+            <p>本页面为 HTML / CSS / JS 分离的静态站点示例</p>
+        </div>
+    </footer>
+
+    <script src="/static/js/main.js"></script>

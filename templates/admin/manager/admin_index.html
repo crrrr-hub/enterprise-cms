@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }}</title>
+    <link rel="stylesheet" href="/static/css/admin_index.css">
+</head>
+<body>
+    <!-- 侧边栏 -->
+    {% include "admin/public/page_sidebar.html" %}
+
+    <div class="overlay" id="overlay"></div>
+
+    <div class="main">
+        <!-- 顶栏 -->
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="menu-toggle" id="menuToggle">☰</button>
+                <div class="topbar-title">
+                    <h1>管理员管理</h1>
+                    <p>权限管理 / 管理员管理</p>
+                </div>
+            </div>
+            {% include "admin/public/topbar_user.html" %}
+        </header>
+
+        <!-- 内容 -->
+        <main class="content">
+            <div class="panel">
+                <!-- 工具栏 -->
+                <div class="toolbar">
+                    <div class="toolbar-left">
+                        <div class="search-box">
+                            <span class="search-icon">🔍</span>
+                            <input type="text" id="searchInput" placeholder="搜索账号 / 昵称...">
+                        </div>
+                        <select class="select" id="roleSelect">
+                            <option value="">全部角色</option>
+                            <option value="超级管理员">超级管理员</option>
+                            <option value="编辑">编辑</option>
+                            <option value="运营">运营</option>
+                        </select>
+                        <select class="select" id="statusSelect">
+                            <option value="">全部状态</option>
+                            <option value="正常">正常</option>
+                            <option value="禁用">禁用</option>
+                        </select>
+                    </div>
+                    <div class="toolbar-right">
+                        <a href="/admin/manager/adminAdd" class="btn btn-primary">＋ 新增管理员</a>
+                    </div>
+                </div>
+
+                <!-- 表格 -->
+                <div class="table-wrap">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th><input type="checkbox" class="checkbox" id="checkAll"></th>
+                                <th>ID</th>
+                                <th>账号</th>
+                                <th>昵称</th>
+                                <th>角色</th>
+                                <th>手机号</th>
+                                <th>最后登录</th>
+                                <th>状态</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><input type="checkbox" class="checkbox row-check"></td>
+                                <td>1</td>
+                                <td class="user-cell"><div class="avatar">管</div><strong>admin</strong></td>
+                                <td>管理员</td>
+                                <td><span class="badge badge-blue">超级管理员</span></td>
+                                <td>138****8888</td>
+                                <td>2026-08-19 16:20</td>
+                                <td><span class="badge badge-green">正常</span></td>
+                                <td>
+                                    <div class="action-links">
+                                        <a href="/admin/manager/adminEdit">编辑</a>
+                                        <a href="#" class="delete">删除</a>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><input type="checkbox" class="checkbox row-check"></td>
+                                <td>2</td>
+                                <td class="user-cell"><div class="avatar">编</div><strong>editor01</strong></td>
+                                <td>鸿芯编辑</td>
+                                <td><span class="badge badge-gold">编辑</span></td>
+                                <td>139****1234</td>
+                                <td>2026-08-18 09:05</td>
+                                <td><span class="badge badge-green">正常</span></td>
+                                <td>
+                                    <div class="action-links">
+                                        <a href="/admin/manager/adminEdit">编辑</a>
+                                        <a href="#" class="delete">删除</a>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><input type="checkbox" class="checkbox row-check"></td>
+                                <td>3</td>
+                                <td class="user-cell"><div class="avatar">运</div><strong>ops_li</strong></td>
+                                <td>李运营</td>
+                                <td><span class="badge badge-gold">运营</span></td>
+                                <td>137****5678</td>
+                                <td>2026-08-15 14:32</td>
+                                <td><span class="badge badge-green">正常</span></td>
+                                <td>
+                                    <div class="action-links">
+                                        <a href="/admin/manager/adminEdit">编辑</a>
+                                        <a href="#" class="delete">删除</a>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><input type="checkbox" class="checkbox row-check"></td>
+                                <td>4</td>
+                                <td class="user-cell"><div class="avatar">王</div><strong>wang_test</strong></td>
+                                <td>王测试</td>
+                                <td><span class="badge badge-gold">运营</span></td>
+                                <td>135****9012</td>
+                                <td>2026-07-28 11:40</td>
+                                <td><span class="badge badge-red">禁用</span></td>
+                                <td>
+                                    <div class="action-links">
+                                        <a href="/admin/manager/adminEdit">编辑</a>
+                                        <a href="#" class="delete">删除</a>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- 分页 -->
+                <div class="pagination">
+                    <div class="pagination-info">共 4 条记录，当前第 1 / 1 页</div>
+                    <div class="pagination-btns">
+                        <button class="page-btn disabled">‹</button>
+                        <button class="page-btn active">1</button>
+                        <button class="page-btn disabled">›</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // 侧边栏
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('overlay');
+        document.getElementById('menuToggle').addEventListener('click', () => {
+            sidebar.classList.toggle('open');
+            overlay.classList.toggle('show');
+        });
+        overlay.addEventListener('click', () => {
+            sidebar.classList.remove('open');
+            overlay.classList.remove('show');
+        });
+
+        // 全选
+        const checkAll = document.getElementById('checkAll');
+        checkAll.addEventListener('change', () => {
+            document.querySelectorAll('.row-check').forEach(cb => cb.checked = checkAll.checked);
+        });
+
+        // 删除
+        document.querySelectorAll('.delete').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                if (confirm('确定要删除该管理员吗？删除后不可恢复。')) {
+                    // TODO: 调用后端删除接口
+                    alert('删除成功');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

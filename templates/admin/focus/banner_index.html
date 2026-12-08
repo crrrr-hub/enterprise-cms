@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>轮播图管理</title>
+    <link rel="stylesheet" href="/static/css/banner_index.css">
+</head>
+<body>
+    <!-- 侧边栏 -->
+    {% include "admin/public/page_sidebar.html" %}
+
+    <div class="overlay" id="overlay"></div>
+
+    <div class="main">
+        <!-- 顶栏 -->
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="menu-toggle" id="menuToggle">☰</button>
+                <div class="topbar-title">
+                    <h1>轮播图管理</h1>
+                    <p>内容管理 / 轮播图管理</p>
+                </div>
+            </div>
+            {% include "admin/public/topbar_user.html" %}
+        </header>
+
+        <!-- 内容 -->
+        <main class="content">
+            <div class="panel">
+                <!-- 工具栏 -->
+                <div class="toolbar">
+                    <div class="toolbar-left">
+                        <span class="toolbar-hint">共 <strong>{{ focus|length }}</strong> 条轮播图</span>
+                    </div>
+                    <a href="/admin/focus/add" class="btn btn-primary">＋ 新增轮播图</a>
+                </div>
+
+                <!-- 轮播图卡片 -->
+                <div class="banner-grid">
+                    {%for item in focus%}
+                    <div class="banner-card">
+                        <div class="banner-img">
+                            <img src="{{item.image}}" alt="banner1">
+                            <span class="banner-sort">排序 {{item.sort}}</span>
+                        </div>
+                        <div class="banner-body">
+                            <div class="banner-title">{{item.title}}
+                                {% if item.status == 1 %}
+                                <span class="badge badge-green">启用</span>
+                                {% else %}
+                                <span class="badge badge-red">停用</span>
+                                {% endif %}
+                            </div>
+                            <div class="banner-link">链接：{{item.button_link}}</div>
+                            <div class="banner-meta">                                 
+                                <div class="action-links">
+                                    <a href="/admin/focus/edit?id={{item.id}}">编辑</a>
+                                    <a class="delete" href="/admin/focus/delete?id={{item.id}}"
+                                       onclick="return confirm('确定要删除该轮播图吗？删除后前台首页将不再显示。')">删除</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                     {%endfor%}
+                    
+                </div>
+
+                <div class="tip">
+                    💡 提示：轮播图建议尺寸 1920×720px，单张大小不超过 2MB。排序数字越小越靠前。
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // 侧边栏
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('overlay');
+        document.getElementById('menuToggle').addEventListener('click', () => {
+            sidebar.classList.toggle('open');
+            overlay.classList.toggle('show');
+        });
+        overlay.addEventListener('click', () => {
+            sidebar.classList.remove('open');
+            overlay.classList.remove('show');
+        });
+    </script>
+</body>
+</html>

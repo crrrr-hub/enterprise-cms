@@ -1,0 +1,37 @@
+{% set path = request.url.path %}
+<aside class="sidebar" id="sidebar">
+        <a href="/admin/manager/" class="sidebar-logo">
+            <span class="sidebar-logo-icon">☁️</span>
+            <span class="sidebar-logo-text">鸿芯科技<span>· 后台</span></span>
+        </a>
+        <nav class="sidebar-nav">
+            <p class="nav-group">总览</p>
+            <a href="/admin/manager/" class="nav-item{{ ' active' if path == '/admin/manager/' else '' }}">
+                <span class="nav-icon">📊</span> 仪表盘
+            </a>
+            <p class="nav-group">权限管理</p>
+            <a href="/admin/manager/admin" class="nav-item{{ ' active' if path.startswith('/admin/manager/admin') else '' }}">
+                <span class="nav-icon">👤</span> 管理员管理
+            </a>
+            <p class="nav-group">内容管理</p>
+            <a href="/admin/category/" class="nav-item{{ ' active' if path.startswith('/admin/category/') else '' }}">
+                <span class="nav-icon">🏷️</span> 文章分类
+            </a>
+            <a href="/admin/article/" class="nav-item{{ ' active' if path.startswith('/admin/article/') else '' }}">
+                <span class="nav-icon">📰</span> 文章管理
+            </a>
+            <a href="/admin/focus/" class="nav-item{{ ' active' if path.startswith('/admin/focus/') else '' }}">
+                <span class="nav-icon">🖼️</span> 轮播图管理
+            </a>
+            <a href="/admin/nav/" class="nav-item{{ ' active' if path.startswith('/admin/nav/') else '' }}">
+                <span class="nav-icon">🧭</span> 导航管理
+            </a>
+            <a href="/admin/comment/" class="nav-item{{ ' active' if path.startswith('/admin/comment/') else '' }}">
+                <span class="nav-icon">💬</span> 留言管理
+            </a>
+            <p class="nav-group">系统</p>
+            <a href="/admin/settings/" class="nav-item{{ ' active' if path.startswith('/admin/settings/') else '' }}">
+                <span class="nav-icon">⚙️</span> 系统设置
+            </a>
+        </nav>
+    </aside>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }}</title>
+    <link rel="stylesheet" href="/static/css/nav_index.css">
+</head>
+<body>
+    <!-- 侧边栏 -->
+    {% include "admin/public/page_sidebar.html" %}
+
+    <div class="overlay" id="overlay"></div>
+
+    <div class="main">
+        <!-- 顶栏 -->
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="menu-toggle" id="menuToggle">☰</button>
+                <div class="topbar-title">
+                    <h1>导航管理</h1>
+                    <p>内容管理 / 导航管理</p>
+                </div>
+            </div>
+            {% include "admin/public/topbar_user.html" %}
+        </header>
+
+        <!-- 内容 -->
+        <main class="content">
+            <div class="panel">
+                <!-- 工具栏 -->
+                <div class="toolbar">
+                    <div class="toolbar-left">
+                        <span class="toolbar-hint">前台顶部导航菜单，可调整顺序、启用或停用。</span>
+                    </div>
+                    <a href="/admin/nav/add" class="btn btn-primary" id="addNavBtn">＋ 新增导航</a>
+                </div>
+
+                <!-- 表格 -->
+                <div class="table-wrap">
+                    <table class="table" id="navTable">
+                        <thead>
+                            <tr>
+                                <th>排序</th>
+                                <th>导航名称</th>
+                                <th>链接地址</th>
+                                <th>标识 Key</th>
+                                <th>状态</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in nav_list %}
+                            <tr data-id="{{ item.id }}">
+                                <td>{{ item.sort }}</td>
+                                <td class="name-cell">{{ item.name }}</td>
+                                <td class="href-cell">{{ item.href }}</td>
+                                <td><span class="key-cell">{{ item.key }}</span></td>
+                                <td>
+                                    {% if item.status == 1 %}
+                                    <span class="badge badge-green">已启用</span>
+                                    {% else %}
+                                    <span class="badge badge-red">已停用</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <div class="action-links">
+                                        <a class="up" title="上移" href="/admin/nav/move?id={{ item.id }}&dir=up&back={{ back|urlencode }}">↑</a>
+                                        <a class="down" title="下移" href="/admin/nav/move?id={{ item.id }}&dir=down&back={{ back|urlencode }}">↓</a>
+                                        <a href="/admin/nav/edit?id={{ item.id }}&back={{ back|urlencode }}">编辑</a>
+                                        <a href="/admin/nav/status?id={{ item.id }}&back={{ back|urlencode }}">
+                                            {% if item.status == 1 %}停用{% else %}启用{% endif %}
+                                        </a>
+                                        <a class="delete" href="/admin/nav/delete?id={{ item.id }}&back={{ back|urlencode }}"
+                                           onclick="return confirm('确定要删除该导航项吗？删除后前台菜单将不再显示。')">删除</a>
+                                    </div>
+                                </td>
+                            </tr>
+                            {% else %}
+                            <tr>
+                                <td colspan="6" class="empty">暂无导航数据</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+
+                {{ pagination(total, page, pageSize, "/admin/nav/") }}
+
+                <div class="tip">
+                    💡 提示：导航顺序按「排序」字段从大到小排列，上移 / 下移会立即写入数据库；停用的导航项不会出现在前台菜单里。
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // 侧边栏
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('overlay');
+        document.getElementById('menuToggle').addEventListener('click', () => {
+            sidebar.classList.toggle('open');
+            overlay.classList.toggle('show');
+        });
+        overlay.addEventListener('click', () => {
+            sidebar.classList.remove('open');
+            overlay.classList.remove('show');
+        });
+    </script>
+</body>
+</html>

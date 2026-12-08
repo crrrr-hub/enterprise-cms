@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }}</title>
+    <link rel="stylesheet" href="/static/css/login.css">
+</head>
+<body>
+    <div class="login-bg"></div>
+
+    <div class="login-card">
+        <div class="login-brand">
+            <div class="logo">
+                <span class="logo-icon">☁️</span>
+                <span>鸿芯科技<span>· 后台管理</span></span>
+            </div>
+            <p>欢迎回来，请登录您的管理员账号</p>
+            <p style="color: red;">{% if error %} {{error}} {%endif%}</p>
+        </div>
+
+        <div class="login-error" id="loginError">用户名或密码错误，请重新输入。</div>
+
+        <form id="loginForm" action="/admin/manager/doLogin" method="post">
+            <div class="form-group">
+                <label for="username">用户名</label>
+                <div class="input-wrap">
+                    <span class="field-icon">👤</span>
+                    <input type="text" id="username" name="username" placeholder="请输入用户名" autocomplete="username">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="password">密码</label>
+                <div class="input-wrap">
+                    <span class="field-icon">🔒</span>
+                    <input type="password" id="password" name="password" placeholder="请输入密码" autocomplete="current-password">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="captcha">验证码</label>
+                <div class="input-wrap captcha-wrap">
+                    <span class="field-icon">🛡</span>
+                    <input type="text" id="captcha" name="captcha" placeholder="请输入验证码" autocomplete="off">
+                    <img id="captchaImg" src="/admin/manager/captcha?t={{ captcha_t | default(0) }}" alt="验证码" title="看不清？点击刷新" onclick="refreshCaptcha()">
+                </div>
+            </div>
+             
+            <button type="submit" class="btn-login">登 录</button>
+        </form>
+
+        <div class="login-foot">
+            没有账号？<a href="#">联系管理员开通</a>
+        </div>
+    </div>
+
+    <script>
+        // 点击图片刷新验证码
+        function refreshCaptcha() {
+            document.getElementById('captchaImg').src = '/admin/manager/captcha?t=' + Date.now();
+        }
+    </script>
+
+</body>
+</html>

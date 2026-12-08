@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }}</title>
+    <link rel="stylesheet" href="/static/css/admin_add.css">
+</head>
+<body>
+    <!-- 侧边栏 -->
+    {% include "admin/public/page_sidebar.html" %}
+
+    <div class="overlay" id="overlay"></div>
+
+    <div class="main">
+        <!-- 顶栏 -->
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="menu-toggle" id="menuToggle">☰</button>
+                <div class="topbar-title">
+                    <h1>新增管理员</h1>
+                    <p>权限管理 / 管理员管理 / 新增管理员</p>
+                </div>
+            </div>
+            {% include "admin/public/topbar_user.html" %}
+        </header>
+
+        <!-- 内容 -->
+        <main class="content">
+            <div class="content-inner">
+                <form id="adminForm" onsubmit="return submitForm(event)">
+                    <!-- 账号信息 -->
+                    <div class="panel">
+                        <div class="panel-title">账号信息</div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="username">登录账号<span class="required">*</span></label>
+                                <input type="text" id="username" class="form-control" placeholder="请输入登录账号，如：editor01">
+                                <div class="form-hint">账号创建后不可修改，建议使用英文 + 数字</div>
+                            </div>
+                            <div class="form-group">
+                                <label for="nickname">昵称<span class="required">*</span></label>
+                                <input type="text" id="nickname" class="form-control" placeholder="请输入昵称，如：鸿芯编辑">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="password">登录密码<span class="required">*</span></label>
+                                <input type="password" id="password" class="form-control" placeholder="请输入登录密码">
+                                <div class="form-hint">建议 8 位以上，包含字母与数字</div>
+                            </div>
+                            <div class="form-group">
+                                <label for="confirmPassword">确认密码<span class="required">*</span></label>
+                                <input type="password" id="confirmPassword" class="form-control" placeholder="请再次输入密码">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 角色与联系 -->
+                    <div class="panel">
+                        <div class="panel-title">角色与联系</div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="role">角色<span class="required">*</span></label>
+                                <select id="role" class="form-control">
+                                    <option value="">请选择角色</option>
+                                    <option value="超级管理员">超级管理员（全部权限）</option>
+                                    <option value="编辑">编辑（文章 / 分类）</option>
+                                    <option value="运营">运营（留言 / 轮播图）</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">手机号</label>
+                                <input type="text" id="phone" class="form-control" placeholder="请输入手机号">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">邮箱</label>
+                            <input type="email" id="email" class="form-control" placeholder="请输入邮箱">
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label>状态</label>
+                            <div class="radio-group">
+                                <label><input type="radio" name="status" value="1" checked> 正常</label>
+                                <label><input type="radio" name="status" value="0"> 禁用</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 操作按钮 -->
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">保存管理员</button>
+                        <a href="/admin/manager/admin" class="btn btn-ghost">取消</a>
+                    </div>
+                </form>
+            </div>
+        </main>
+       
+    </div>
+
+    <script>
+        // 侧边栏
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('overlay');
+        document.getElementById('menuToggle').addEventListener('click', () => {
+            sidebar.classList.toggle('open');
+            overlay.classList.toggle('show');
+        });
+        overlay.addEventListener('click', () => {
+            sidebar.classList.remove('open');
+            overlay.classList.remove('show');
+        });
+
+        function submitForm(e) {
+            e.preventDefault();
+            const username = document.getElementById('username');
+            const nickname = document.getElementById('nickname');
+            const password = document.getElementById('password');
+            const confirmPassword = document.getElementById('confirmPassword');
+            const role = document.getElementById('role');
+            let ok = true;
+
+            [username, nickname, password, confirmPassword, role].forEach(el => el.classList.remove('error'));
+
+            if (!username.value.trim()) { username.classList.add('error'); ok = false; }
+            if (!nickname.value.trim()) { nickname.classList.add('error'); ok = false; }
+            if (!password.value.trim()) { password.classList.add('error'); ok = false; }
+            if (!confirmPassword.value.trim()) { confirmPassword.classList.add('error'); ok = false; }
+            if (password.value !== confirmPassword.value) {
+                confirmPassword.classList.add('error');
+                ok = false;
+                alert('两次输入的密码不一致');
+                return false;
+            }
+            if (!role.value) { role.classList.add('error'); ok = false; }
+
+            if (!ok) {
+                alert('请填写必填项（带 * 的字段）');
+                return false;
+            }
+
+            // TODO: 调用后端新增管理员接口
+            alert('管理员保存成功');
+            window.location.href = '/admin/manager/admin';
+            return false;
+        }
+    </script>
+</body>
+</html>

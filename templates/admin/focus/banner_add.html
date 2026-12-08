@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>新增轮播图</title>
+    <link rel="stylesheet" href="/static/css/banner_add.css">
+</head>
+<body>
+    <!-- 侧边栏 -->
+    {% include "admin/public/page_sidebar.html" %}
+
+    <div class="overlay" id="overlay"></div>
+
+    <div class="main">
+        <!-- 顶栏 -->
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="menu-toggle" id="menuToggle">☰</button>
+                <div class="topbar-title">
+                    <h1>新增轮播图</h1>
+                    <p>内容管理 / 轮播图管理 / 新增轮播图</p>
+                </div>
+            </div>
+            {% include "admin/public/topbar_user.html" %}
+        </header>
+
+        <!-- 内容 -->
+        <main class="content">
+            <div class="content-inner">
+                <form id="bannerForm" onsubmit="return submitForm(event)">
+                    <!-- 基本信息 -->
+                    <div class="panel">
+                        <div class="panel-title">基本信息</div>
+                        <div class="form-group">
+                            <label for="title">轮播图标题<span class="required">*</span></label>
+                            <input type="text" id="title" class="form-control" placeholder="请输入轮播图标题，如：首页主推 Banner">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="link">跳转链接</label>
+                                <input type="text" id="link" class="form-control" placeholder="如：article.html?id=101">
+                                <div class="form-hint">用户点击轮播图后跳转到的页面地址</div>
+                            </div>
+                            <div class="form-group">
+                                <label for="sort">排序</label>
+                                <input type="number" id="sort" class="form-control" value="1" min="1">
+                                <div class="form-hint">数字越小越靠前</div>
+                            </div>
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label>状态</label>
+                            <div class="radio-group">
+                                <label><input type="radio" name="status" value="1" checked> 启用</label>
+                                <label><input type="radio" name="status" value="0"> 停用</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 轮播图上传 -->
+                    <div class="panel">
+                        <div class="panel-title">轮播图图片</div>
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label>图片<span class="required">*</span></label>
+                            <div class="upload-area" id="uploadArea">
+                                <input type="file" id="coverInput" accept="image/*">
+                                <span class="up-icon">🖼️</span>
+                                点击上传轮播图，建议尺寸 1920×720px
+                                <div class="form-hint">支持 JPG / PNG / WebP，单张不超过 2MB</div>
+                                <div class="form-hint" id="coverName"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 操作按钮 -->
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">保存轮播图</button>
+                        <a href="/admin/focus/" class="btn btn-ghost">取消</a>
+                    </div>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // 侧边栏
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('overlay');
+        document.getElementById('menuToggle').addEventListener('click', () => {
+            sidebar.classList.toggle('open');
+            overlay.classList.toggle('show');
+        });
+        overlay.addEventListener('click', () => {
+            sidebar.classList.remove('open');
+            overlay.classList.remove('show');
+        });
+
+        // 图片上传
+        const uploadArea = document.getElementById('uploadArea');
+        const coverInput = document.getElementById('coverInput');
+        const coverName = document.getElementById('coverName');
+        uploadArea.addEventListener('click', () => coverInput.click());
+        coverInput.addEventListener('change', () => {
+            if (coverInput.files.length) {
+                coverName.textContent = '已选择：' + coverInput.files[0].name;
+            } else {
+                coverName.textContent = '';
+            }
+        });
+
+        function submitForm(e) {
+            e.preventDefault();
+            const title = document.getElementById('title');
+            title.classList.remove('error');
+            if (!title.value.trim()) {
+                title.classList.add('error');
+                alert('请填写轮播图标题');
+                return false;
+            }
+            if (!coverInput.files.length) {
+                alert('请上传轮播图图片');
+                return false;
+            }
+            // TODO: 调用后端新增轮播图接口
+            alert('轮播图保存成功');
+            window.location.href = '/admin/focus/';
+            return false;
+        }
+    </script>
+</body>
+</html>

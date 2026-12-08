@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" width="1920" height="1080">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#08203e"/>
+      <stop offset="0.6" stop-color="#0b3d73"/>
+      <stop offset="1" stop-color="#0f5fa8"/>
+    </linearGradient>
+    <radialGradient id="glowA" cx="0.75" cy="0.2" r="0.5">
+      <stop offset="0" stop-color="#22d3ee" stop-opacity="0.4"/>
+      <stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx="0.2" cy="0.85" r="0.5">
+      <stop offset="0" stop-color="#f5b942" stop-opacity="0.25"/>
+      <stop offset="1" stop-color="#f5b942" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="barGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6fd3ff"/>
+      <stop offset="1" stop-color="#2f6bff"/>
+    </linearGradient>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="20"/>
+    </filter>
+  </defs>
+
+  <!-- 背景 -->
+  <rect width="1920" height="1080" fill="url(#bg)"/>
+  <rect width="1920" height="1080" fill="url(#glowA)"/>
+  <rect width="1920" height="1080" fill="url(#glowB)"/>
+
+  <!-- 网格线 -->
+  <g stroke="#ffffff" stroke-width="1" opacity="0.08">
+    <line x1="0" y1="280" x2="1920" y2="280"/>
+    <line x1="0" y1="440" x2="1920" y2="440"/>
+    <line x1="0" y1="600" x2="1920" y2="600"/>
+    <line x1="0" y1="760" x2="1920" y2="760"/>
+  </g>
+
+  <!-- 柱状图（数据柱） -->
+  <g fill="url(#barGrad)" opacity="0.75">
+    <rect x="820" y="560" width="70" height="260" rx="10"/>
+    <rect x="920" y="460" width="70" height="360" rx="10"/>
+    <rect x="1020" y="520" width="70" height="300" rx="10"/>
+    <rect x="1120" y="380" width="70" height="440" rx="10"/>
+    <rect x="1220" y="300" width="70" height="520" rx="10"/>
+  </g>
+
+  <!-- 柱顶高光点 -->
+  <g fill="#ffffff" opacity="0.9">
+    <circle cx="855" cy="556" r="6"/>
+    <circle cx="955" cy="456" r="6"/>
+    <circle cx="1055" cy="516" r="6"/>
+    <circle cx="1155" cy="376" r="6"/>
+    <circle cx="1255" cy="296" r="6"/>
+  </g>
+
+  <!-- 上升折线 -->
+  <polyline points="820,620 1020,540 1180,470 1380,330 1580,220"
+            fill="none" stroke="#f5b942" stroke-width="5"
+            stroke-linecap="round" stroke-linejoin="round" opacity="0.95"/>
+  <g fill="#ffffff">
+    <circle cx="820" cy="620" r="8"/>
+    <circle cx="1020" cy="540" r="8"/>
+    <circle cx="1180" cy="470" r="8"/>
+    <circle cx="1380" cy="330" r="8"/>
+    <circle cx="1580" cy="220" r="8"/>
+  </g>
+  <g fill="#f5b942">
+    <circle cx="820" cy="620" r="4"/>
+    <circle cx="1020" cy="540" r="4"/>
+    <circle cx="1180" cy="470" r="4"/>
+    <circle cx="1380" cy="330" r="4"/>
+    <circle cx="1580" cy="220" r="4"/>
+  </g>
+
+  <!-- 漂浮数据方块 -->
+  <g fill="#ffffff" opacity="0.14">
+    <rect x="300" y="300" width="40" height="40" rx="8" transform="rotate(15 320 320)"/>
+    <rect x="400" y="520" width="30" height="30" rx="6" transform="rotate(-12 415 535)"/>
+    <rect x="1500" y="620" width="46" height="46" rx="9" transform="rotate(20 1523 643)"/>
+    <rect x="1650" y="380" width="34" height="34" rx="7" transform="rotate(-18 1667 397)"/>
+    <rect x="260" y="700" width="28" height="28" rx="6"/>
+    <rect x="1720" y="760" width="30" height="30" rx="6" transform="rotate(12 1735 775)"/>
+  </g>
+
+  <!-- 粒子 -->
+  <g fill="#ffffff" opacity="0.45">
+    <circle cx="620" cy="360" r="4"/>
+    <circle cx="720" cy="700" r="3"/>
+    <circle cx="1460" cy="820" r="4"/>
+    <circle cx="520" cy="820" r="3"/>
+    <circle cx="1360" cy="180" r="4"/>
+  </g>
+</svg>

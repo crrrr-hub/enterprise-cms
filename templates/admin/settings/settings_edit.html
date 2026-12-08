@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>编辑配置项</title>
+    <link rel="stylesheet" href="/static/css/settings_edit.css">
+</head>
+<body>
+    <!-- 侧边栏 -->
+    {% include "admin/public/page_sidebar.html" %}
+
+    <div class="overlay" id="overlay"></div>
+
+    <div class="main">
+        <!-- 顶栏 -->
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="menu-toggle" id="menuToggle">☰</button>
+                <div class="topbar-title">
+                    <h1>编辑配置项</h1>
+                    <p>系统 / 系统设置 / 编辑配置项</p>
+                </div>
+            </div>
+            {% include "admin/public/topbar_user.html" %}
+        </header>
+
+        <!-- 内容 -->
+        <main class="content">
+            <div class="content-inner">
+                <form id="settingsForm" onsubmit="return submitForm(event)">
+                    <!-- 配置项信息 -->
+                    <div class="panel">
+                        <div class="panel-title">配置项信息</div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="configKey">配置 Key</label>
+                                <input type="text" id="configKey" class="form-control" value="site_title" readonly>
+                                <div class="form-hint">标识创建后不可修改</div>
+                            </div>
+                            <div class="form-group">
+                                <label for="configName">配置名称<span class="required">*</span></label>
+                                <input type="text" id="configName" class="form-control" value="站点标题">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="configValue">配置值<span class="required">*</span></label>
+                            <textarea id="configValue" class="form-control">鸿芯科技 · 让云计算触手可及</textarea>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="configType">值类型</label>
+                                <select id="configType" class="form-control">
+                                    <option value="string" selected>字符串</option>
+                                    <option value="number">数字</option>
+                                    <option value="boolean">布尔</option>
+                                    <option value="json">JSON</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="configGroup">所属分组</label>
+                                <select id="configGroup" class="form-control">
+                                    <option value="site" selected>站点信息</option>
+                                    <option value="article">文章设置</option>
+                                    <option value="comment">留言设置</option>
+                                    <option value="email">邮件通知</option>
+                                    <option value="other">其他</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label for="configDesc">配置说明</label>
+                            <textarea id="configDesc" class="form-control">前台浏览器标签栏显示的站点标题</textarea>
+                        </div>
+                    </div>
+
+                    <!-- 操作按钮 -->
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">保存修改</button>
+                        <a href="/admin/settings/" class="btn btn-ghost">取消</a>
+                    </div>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // 侧边栏
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('overlay');
+        document.getElementById('menuToggle').addEventListener('click', () => {
+            sidebar.classList.toggle('open');
+            overlay.classList.toggle('show');
+        });
+        overlay.addEventListener('click', () => {
+            sidebar.classList.remove('open');
+            overlay.classList.remove('show');
+        });
+
+        function submitForm(e) {
+            e.preventDefault();
+            const configName = document.getElementById('configName');
+            const configValue = document.getElementById('configValue');
+            let ok = true;
+
+            [configName, configValue].forEach(el => el.classList.remove('error'));
+
+            if (!configName.value.trim()) { configName.classList.add('error'); ok = false; }
+            if (!configValue.value.trim()) { configValue.classList.add('error'); ok = false; }
+
+            if (!ok) {
+                alert('请填写必填项（带 * 的字段）');
+                return false;
+            }
+
+            // TODO: 调用后端修改配置项接口
+            alert('修改保存成功');
+            window.location.href = '/admin/settings/';
+            return false;
+        }
+    </script>
+</body>
+</html>
